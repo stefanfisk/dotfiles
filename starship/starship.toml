@@ -1,0 +1,11 @@
+# =============================================================================
+# ~/.config/starship.toml
+# Docs: https://starship.rs/config/
+# Based on the built-in no-nerd-font preset. To regenerate:
+#   starship preset no-nerd-font -o ~/.config/starship.toml
+# =============================================================================
+ 
+"$include" = 'presets/no-nerd-font.toml'
+ 
+[directory]
+truncate_to_repo = true

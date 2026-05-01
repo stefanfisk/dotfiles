@@ -1,0 +1,15 @@
+# =============================================================================
+# ~/.gitignore_global — applies to every repo on this machine
+# =============================================================================
+
+# ---- macOS ------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon?
+.AppleDB
+.AppleDesktop

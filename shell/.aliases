@@ -1,0 +1,21 @@
+# =============================================================================
+# ~/.aliases — sourced by both .zshrc and .bashrc
+# =============================================================================
+
+OS="$(uname -s)"
+
+# ---- ls ---------------------------------------------------------------------
+if [[ "$OS" == "Darwin" ]]; then
+  alias ls='ls -G'
+  alias ll='ls -lahG'
+  alias la='ls -aG'
+else
+  alias ls='ls --color=auto'
+  alias ll='ls -lah --color=auto'
+  alias la='ls -a --color=auto'
+fi
+
+# ---- Git --------------------------------------------------------------------
+alias gnp='git --no-pager'
+alias gnpd='git --no-pager diff'
+alias gnpdc='git --no-pager diff --cached'

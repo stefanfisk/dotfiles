@@ -1,0 +1,77 @@
+# =============================================================================
+# ~/.gitconfig  (managed by dotfiles)
+# Sensitive values (user.name, user.email, user.signingkey) should go in
+# ~/.gitconfig.local, which is included at the bottom and NOT committed.
+# =============================================================================
+
+[user]
+        email = contact@stefanfisk.com
+        name = Stefan Fisk
+[core]
+  editor        = vim
+  autocrlf      = input               # LF on commit, keep on checkout (safe on macOS/Linux)
+  whitespace    = trailing-space,space-before-tab
+  pager         = delta               # use delta if installed, falls back gracefully
+  excludesfile  = ~/.gitignore_global
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase        = true                # rebase instead of merge on pull
+
+[push]
+  default       = current             # push current branch to same-named remote
+  autoSetupRemote = true              # auto set upstream on first push
+
+[rebase]
+  autoStash     = true                # stash dirty work tree before rebase
+  autoSquash    = true                # respect fixup! / squash! commit prefixes
+
+[merge]
+  ff            = false               # always create merge commits (use rebase for fast-forward)
+  conflictstyle = zdiff3              # show common ancestor in conflict markers (git ≥ 2.35)
+
+[diff]
+  colorMoved    = zebra
+  algorithm     = histogram           # better diff quality
+  wordRegex = "\\w+|[^[:space:]]"
+
+[fetch]
+  prune         = true                # auto-delete remote-tracking branches that are gone
+  prunetags     = true
+
+[status]
+  showUntrackedFiles = all
+
+[log]
+  date          = relative
+  abbrevCommit  = true
+
+[branch]
+  sort          = -committerdate      # most recently active branches first
+
+[tag]
+  sort          = version:refname
+
+[rerere]
+  enabled       = true                # remember conflict resolutions
+
+[help]
+  autocorrect   = prompt              # ask before running typo correction
+
+# ---- Delta (pretty diffs) ---------------------------------------------------
+[delta]
+  navigate      = true
+  side-by-side  = false
+  line-numbers  = true
+
+[interactive]
+  diffFilter    = delta --color-only  # used by git add -p
+
+# ---- URL rewrites -----------------------------------------------------------
+[url "git@github.com:"]
+  insteadOf = https://github.com/
+
+[include]
+  path = ~/.gitconfig.local

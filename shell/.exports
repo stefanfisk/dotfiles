@@ -1,0 +1,41 @@
+# =============================================================================
+# ~/.exports — environment variables, sourced by both .zshrc and .bashrc
+# =============================================================================
+
+OS="$(uname -s)"
+
+# ---- Editor -----------------------------------------------------------------
+export EDITOR="vim"
+export VISUAL="$EDITOR"
+
+# ---- Locale -----------------------------------------------------------------
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+
+# ---- Colors -----------------------------------------------------------------
+export CLICOLOR=1                              # macOS ls colors
+export TERM="xterm-256color"
+
+# ---- Pager ------------------------------------------------------------------
+export LESS="-RFX"                             # -R colors, -F quit if fits screen, -X no clear
+export PAGER="less"
+if command -v bat &>/dev/null; then
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+fi
+
+# ---- History (for bash, zsh sets its own) -----------------------------------
+export HISTFILE="$HOME/.bash_history"
+
+# ---- PATH: local bins -------------------------------------------------------
+# User-local bin (highest priority)
+[[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
+[[ -d "$HOME/bin" ]]        && export PATH="$HOME/bin:$PATH"
+
+# macOS: Homebrew (both Apple Silicon and Intel)
+if [[ "$OS" == "Darwin" ]]; then
+  if [[ -d "/opt/homebrew" ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"  # Apple Silicon
+  elif [[ -d "/usr/local/Homebrew" ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"     # Intel
+  fi
+fi
